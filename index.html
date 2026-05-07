@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تمرين الأسئلة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --bg-alt: #e2e8f0;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --accent-soft: rgba(14, 165, 233, 0.12);
+      --danger: #dc2626;
+      --ok: #16a34a;
+      --border: #cbd5e1;
+      --shadow: rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font: "Cairo", system-ui, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --bg-alt: #1e293b;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --danger: #f87171;
+      --ok: #4ade80;
+      --border: #334155;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      background:
+        radial-gradient(900px 480px at 100% 0%, var(--accent-soft), transparent 55%),
+        radial-gradient(700px 420px at 0% 100%, rgba(99, 102, 241, 0.08), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2rem;
+    }
+    header.top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .brand-mark svg { width: 1.35rem; height: 1.35rem; }
+    .brand {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .ico {
+      width: 1.15em;
+      height: 1.15em;
+      flex-shrink: 0;
+      display: block;
+    }
+    .btn .ico-theme-dark,
+    [data-theme="dark"] .btn .ico-theme-light { display: none; }
+    [data-theme="dark"] .btn .ico-theme-dark { display: block; }
+    .btn {
+      font-family: var(--font);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background 0.18s, border-color 0.18s, transform 0.12s, box-shadow 0.18s;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--bg-alt);
+      border-color: var(--muted);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+    [data-theme="dark"] .btn-primary {
+      color: #0f172a;
+      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.05);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+    }
+    .progress-row {
+      margin-bottom: 1rem;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--bg-alt);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #6366f1);
+      border-radius: inherit;
+      transition: width 0.35s ease;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.35rem;
+      box-shadow: 0 4px 24px var(--shadow), 0 1px 3px var(--shadow);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .card.fade-out { opacity: 0; transform: translateY(6px); }
+    .q-kind {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .q-kind svg { width: 0.95em; height: 0.95em; opacity: 0.9; }
+    .question-text {
+      font-family: var(--font);
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin: 0 0 1rem;
+      line-height: 1.75;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      text-align: right;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .opt:hover:not(.opt-disabled) {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .opt.selected {
+      border-color: var(--accent);
+      background: rgba(13, 148, 136, 0.08);
+    }
+    [data-theme="dark"] .opt.selected {
+      background: rgba(45, 212, 191, 0.12);
+    }
+    .opt.opt-correct {
+      border-color: var(--ok);
+      background: rgba(21, 128, 61, 0.12);
+    }
+    .opt.opt-wrong {
+      border-color: var(--danger);
+      background: rgba(185, 28, 28, 0.08);
+    }
+    .opt-disabled { cursor: default; }
+    .opt input { margin-top: 0.35rem; accent-color: var(--accent); }
+    .opt span { flex: 1; font-size: 1rem; line-height: 1.55; }
+    .tf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    .tf-row .btn {
+      padding: 0.85rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .tf-row .btn.tf-on {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.15rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .feedback {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .feedback.visible { display: block; animation: slideUp 0.28s ease; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .feedback h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .feedback .model {
+      font-family: var(--font);
+      font-size: 1.05rem;
+      margin: 0.35rem 0;
+    }
+    .result-tag {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .result-tag.ok { color: var(--ok); }
+    .result-tag.bad { color: var(--danger); }
+    .site-footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .site-footer svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+    .hint-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .hint-row svg {
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+      width: 1rem;
+      height: 1rem;
+      color: var(--muted);
+    }
+    .exam-instructions {
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: 0 4px 24px var(--shadow);
+      overflow: hidden;
+    }
+    .exam-instructions summary {
+      cursor: pointer;
+      padding: 0.9rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--accent-soft);
+      color: var(--text);
+      user-select: none;
+    }
+    .exam-instructions summary::-webkit-details-marker {
+      display: none;
+    }
+    .exam-instructions summary .summary-chev {
+      margin-inline-start: auto;
+      transition: transform 0.2s ease;
+      opacity: 0.75;
+    }
+    .exam-instructions[open] summary .summary-chev {
+      transform: rotate(-180deg);
+    }
+    .exam-instructions-body {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .instr-card {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .instr-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .instr-card h3 svg {
+      flex-shrink: 0;
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+    .instr-card p {
+      margin: 0 0 0.5rem;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .instr-card ul {
+      margin: 0;
+      padding-inline-start: 1.15rem;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .instr-card li { margin: 0.2rem 0; }
+    .instr-note {
+      margin: 0.65rem 0 0 !important;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem !important;
+      color: var(--muted) !important;
+      line-height: 1.65 !important;
+    }
+    .screen {
+      display: none;
+    }
+    .screen.active { display: block; }
+    .loader, .err-box {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      background: var(--card);
+      margin-top: 1rem;
+    }
+    .loader-spinner {
+      width: 2.5rem;
+      height: 2.5rem;
+      margin: 0 auto 1rem;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .err-box { border-style: solid; color: var(--danger); }
+    .dropzone {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .dropzone.drag { border-color: var(--accent); background: rgba(13, 148, 136, 0.06); }
+    #filePick { display: none; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      max-width: 420px;
+      width: 100%;
+      padding: 1.25rem;
+      max-height: 85vh;
+      overflow: auto;
+      box-shadow: 0 24px 80px var(--shadow);
+    }
+    .modal h3 { margin-top: 0; font-size: 1.1rem; }
+    .stat-line { margin: 0.35rem 0; font-size: 0.95rem; }
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand-row">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+        </span>
+        <div class="brand">تمرين الأسئلة</div>
+      </div>
+      <div style="display:flex;gap:.45rem;flex-wrap:wrap">
+        <button type="button" class="btn" id="btnTheme" aria-label="تبديل السمة">
+          <svg class="ico ico-theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="ico ico-theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <span>المظهر</span>
+        </button>
+        <button type="button" class="btn" id="btnSummary" disabled>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>الملخص</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="screenLoad" class="screen active">
+      <div class="loader">
+        <div class="loader-spinner" aria-hidden="true"></div>
+        <p>جاري تحميل الأسئلة…</p>
+      </div>
+    </div>
+
+    <div id="screenErr" class="screen">
+      <div class="err-box">
+        <p id="errText"></p>
+        <p style="margin-top:.75rem;color:var(--muted);font-size:.9rem">
+          إذا فتحت الملف من القرص مباشرة، جرّب سحب ملف JSON إلى المربع أدناه أو اختره يدويًا.
+        </p>
+        <button type="button" class="btn btn-primary" style="margin-top:1rem" id="btnPickFile">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          اختيار ملف JSON
+        </button>
+        <input type="file" id="filePick" accept=".json,application/json" />
+        <div class="dropzone" id="dropzone">
+          أو اسحب هنا ملف <strong>extracted_questions_1778175617458.json</strong>
+        </div>
+      </div>
+    </div>
+
+    <div id="screenMain" class="screen">
+      <details class="exam-instructions" open>
+        <summary>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m16 13-4 4-2-2"/><path d="M10 9H8"/></svg>
+          تعليمات الامتحان والمذكرة
+          <svg class="ico summary-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="exam-instructions-body">
+          <article class="instr-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              أنواع الأسئلة في الامتحان
+            </h3>
+            <p>يتكون الامتحان من ثلاثة أنواع: 20 سؤال صح وخطأ، 30 سؤال اختيار من متعدد، وسؤال مقالي واحد.</p>
+            <ul>
+              <li>٢٠ سؤال (صح وخطأ)</li>
+              <li>٣٠ سؤال اختيار من متعدد</li>
+              <li>سؤال واحد مقالي إجابته لا تتجاوز (١٥) سطرًا</li>
+            </ul>
+            <p class="instr-note">بناءً على الفقرة (أ): الامتحان يشتمل على أسئلة موضوعية (صح وخطأ واختيار من متعدد) بالإضافة إلى سؤال مقالي لا تتجاوز إجابته 15 سطرًا.</p>
+          </article>
+          <article class="instr-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              جروب الواتس الخاص بالمادة
+            </h3>
+            <p>يوفّر للطلاب معرفة الأسئلة المهمة، التواريخ المهمة، وأشكالًا من نماذج الامتحانات السابقة.</p>
+            <ul>
+              <li>الأسئلة المهمة</li>
+              <li>التواريخ المهمة</li>
+              <li>أشكال من نماذج الامتحانات السابقة</li>
+            </ul>
+            <p class="instr-note">وفقًا للملحوظة (د): يتم إضافة الطلاب للمجموعة عند شراء المذكرة لتزويدهم بهذه المعلومات.</p>
+          </article>
+          <article class="instr-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              التعليمات عند الإجابة في ورقة الأسئلة
+            </h3>
+            <p>الإجابة بالقلم الرصاص أولًا، ثم استخدام القلم الجاف بعد التأكد، مع منع الشطب أو التظليل خارج الدائرة تمامًا.</p>
+            <ul>
+              <li>الإجابة بالقلم الرصاص في البداية</li>
+              <li>استخدام القلم الجاف للتظليل النهائي بعد التأكد</li>
+              <li>عدم الشطب أو التظليل خارج إطار الدائرة</li>
+            </ul>
+            <p class="instr-note">الملحوظتان (هـ) و (ح) تحدّدان آلية الإجابة لضمان دقة الاختيار وتفادي أخطاء التصحيح.</p>
+          </article>
+        </div>
+      </details>
+
+      <div class="progress-row">
+        <div class="progress-meta">
+          <span id="progressLabel" style="display:inline-flex;align-items:center;gap:.35rem">
+            <svg class="ico" style="opacity:.7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+            <span id="progressLabelText">السؤال ١ من ١</span>
+          </span>
+          <span id="progressScore"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <article class="card" id="card">
+        <span class="q-kind" id="qKind"></span>
+        <p class="question-text" id="qText"></p>
+        <div id="qBody"></div>
+        <div class="nav-row">
+          <div class="nav-cluster">
+            <button type="button" class="btn" id="btnPrev">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              السابق
+            </button>
+            <button type="button" class="btn" id="btnNext">
+              التالي
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+          </div>
+          <div class="nav-cluster">
+            <button type="button" class="btn btn-primary" id="btnCheck">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              تحقق
+            </button>
+          </div>
+        </div>
+        <div class="feedback" id="feedback"></div>
+      </article>
+
+      <div class="hint-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span>اختصارات: أسهم يمين/يسار للتنقل، Enter للتحقق عندما يكون متاحًا.</span>
+      </div>
+    </div>
+
+      <footer class="site-footer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4"/><path d="m16 8 4 4"/><path d="m8 8-4 4"/><path d="M18 12h4"/><path d="M2 12h4"/><circle cx="12" cy="12" r="3"/><path d="m15 15 5 5"/></svg>
+        <span>تصميم: رحاب شحتة</span>
+      </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle" style="display:flex;align-items:center;gap:.5rem">
+        <svg class="ico" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        ملخص الجولة
+      </h3>
+      <p class="stat-line" id="modalStats"></p>
+      <p class="hint">يمكنك الرجوع لأي سؤال من أزرار السابق/التالي أو إغلاق هذا المربع والمتابعة.</p>
+      <div style="margin-top:1rem;display:flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end">
+        <button type="button" class="btn" id="modalClose">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA_URL = "./extracted_questions_1778175617458.json";
+
+    function normalizeText(s) {
+      return String(s == null ? "" : s)
+        .replace(/\s+/g, " ")
+        .replace(/\u0640/g, "")
+        .trim();
+    }
+
+    function stripChoicePrefix(s) {
+      const t = normalizeText(s);
+      return t.replace(/^[؀-ۿ]{1,4}\)\s*/u, "").trim();
+    }
+
+    function isTrueFalseOptions(options) {
+      if (!options || options.length !== 2) return false;
+      const n = options.map((o) => normalizeText(o));
+      const set = new Set(n);
+      return set.has("صح") && set.has("خطأ");
+    }
+
+    function answerMatchesSingleOption(answer, optionText) {
+      const a = normalizeText(answer);
+      const o = normalizeText(optionText);
+      const os = stripChoicePrefix(optionText);
+      if (!a || !o) return false;
+      if (a === o || a === os) return true;
+      if (os.length >= 6 && a.includes(os)) return true;
+      if (os.length >= 6 && os.includes(a)) return true;
+      return false;
+    }
+
+    function hasExactMcqMatch(answer, options) {
+      return options.some((opt) => answerMatchesSingleOption(answer, opt));
+    }
+
+    function normalizeQuestion(raw, index) {
+      const question = raw.question || "";
+      const answer = raw.answer || "";
+      const explanation = raw.explanation || "";
+      const sourceImage = raw.sourceImage || "";
+      const options = Array.isArray(raw.options) ? raw.options : [];
+
+      if (options.length === 0) {
+        return {
+          index,
+          question,
+          answer,
+          explanation,
+          sourceImage,
+          options: [],
+          kind: "study",
+        };
+      }
+      if (isTrueFalseOptions(options)) {
+        return {
+          index,
+          question,
+          answer,
+          explanation,
+          sourceImage,
+          options,
+          kind: "tf",
+        };
+      }
+      const compositeCandidate =
+        options.length >= 3 && !hasExactMcqMatch(answer, options);
+      return {
+        index,
+        question,
+        answer,
+        explanation,
+        sourceImage,
+        options,
+        kind: compositeCandidate ? "composite" : "mcq",
+      };
+    }
+
+    function optionSupportedByAnswer(optionText, answerText) {
+      const frag = stripChoicePrefix(optionText);
+      const a = normalizeText(answerText);
+      if (frag.length < 5) return false;
+      return a.includes(frag);
+    }
+
+    function compositeExpectedSet(q) {
+      const exp = new Set();
+      q.options.forEach((opt, i) => {
+        if (optionSupportedByAnswer(opt, q.answer)) exp.add(i);
+      });
+      return exp;
+    }
+
+    function setsEqual(a, b) {
+      if (a.size !== b.size) return false;
+      for (const x of a) if (!b.has(x)) return false;
+      return true;
+    }
+
+    function kindLabel(kind) {
+      switch (kind) {
+        case "tf":
+          return "صح / خطأ";
+        case "mcq":
+          return "اختيار من متعدد";
+        case "composite":
+          return "اختيار متعدد";
+        case "study":
+          return "مراجعة نصية";
+        default:
+          return "";
+      }
+    }
+
+    function kindBadgeHtml(kind) {
+      const label = kindLabel(kind);
+      const icons = {
+        tf: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+        mcq: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>',
+        composite:
+          '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        study:
+          '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>',
+      };
+      return (icons[kind] || "") + "<span>" + label + "</span>";
+    }
+
+    let questions = [];
+    let currentIndex = 0;
+    const attempts = {};
+
+    const el = (id) => document.getElementById(id);
+
+    function showScreen(name) {
+      ["screenLoad", "screenErr", "screenMain"].forEach((id) => {
+        el(id).classList.toggle("active", id === name);
+      });
+    }
+
+    function parseQuestionsPayload(data) {
+      if (!Array.isArray(data)) throw new Error("التنسيق غير صحيح: المتوقع مصفوفة أسئلة.");
+      return data.map((raw, i) => normalizeQuestion(raw, i));
+    }
+
+    async function loadFromFetch() {
+      const res = await fetch(DATA_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error("تعذّر تحميل الملف (" + res.status + ")");
+      return parseQuestionsPayload(await res.json());
+    }
+
+    function loadFromText(text) {
+      return parseQuestionsPayload(JSON.parse(text));
+    }
+
+    function resetAttempts() {
+      for (const k of Object.keys(attempts)) delete attempts[k];
+      for (let i = 0; i < questions.length; i++) attempts[i] = { checked: false };
+    }
+
+    function applyQuestionsLoaded(list) {
+      questions = list;
+      currentIndex = 0;
+      resetAttempts();
+      el("btnSummary").disabled = false;
+      showScreen("screenMain");
+      render();
+    }
+
+    function bootError(msg) {
+      el("errText").textContent = msg;
+      showScreen("screenErr");
+    }
+
+    function initAfterLoad(list) {
+      if (!list.length) bootError("لا توجد أسئلة في الملف.");
+      else applyQuestionsLoaded(list);
+    }
+
+    (async function boot() {
+      try {
+        const list = await loadFromFetch();
+        initAfterLoad(list);
+      } catch (e) {
+        bootError(e.message || "فشل التحميل.");
+      }
+    })();
+
+    function readFileAsText(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result));
+        r.onerror = () => reject(new Error("قراءة الملف فشلت"));
+        r.readAsText(file, "UTF-8");
+      });
+    }
+
+    async function handleJsonFile(file) {
+      try {
+        const text = await readFileAsText(file);
+        const list = loadFromText(text);
+        initAfterLoad(list);
+      } catch (e) {
+        bootError(e.message || "ملف JSON غير صالح.");
+      }
+    }
+
+    el("btnPickFile").addEventListener("click", () => el("filePick").click());
+    el("filePick").addEventListener("change", (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (f) handleJsonFile(f);
+    });
+
+    const dz = el("dropzone");
+    ["dragenter", "dragover"].forEach((evt) => {
+      dz.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dz.classList.add("drag");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      dz.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dz.classList.remove("drag");
+      });
+    });
+    dz.addEventListener("drop", (e) => {
+      const f = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f && /\.json$/i.test(f.name)) handleJsonFile(f);
+    });
+
+    el("btnTheme").addEventListener("click", () => {
+      const h = document.documentElement;
+      h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("examTheme", h.dataset.theme);
+    });
+    (function restoreTheme() {
+      const t = localStorage.getItem("examTheme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    })();
+
+    function currentQ() {
+      return questions[currentIndex];
+    }
+
+    function updateProgress() {
+      const n = questions.length;
+      const pos = n ? currentIndex + 1 : 0;
+      el("progressLabelText").textContent = "السؤال " + pos + " من " + n;
+      el("progressFill").style.width = n ? ((pos / n) * 100).toFixed(2) + "%" : "0%";
+
+      let graded = 0;
+      let correct = 0;
+      for (let i = 0; i < n; i++) {
+        const a = attempts[i];
+        if (a && a.checked && typeof a.correct === "boolean") {
+          graded++;
+          if (a.correct) correct++;
+        }
+      }
+      el("progressScore").textContent =
+        graded > 0 ? "مصحّح: " + correct + " / " + graded : "";
+    }
+
+    function storageKey(q) {
+      return "exam_sel_" + q.index;
+    }
+
+    function getSelectionState(q) {
+      const raw = sessionStorage.getItem(storageKey(q));
+      if (!raw) return null;
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+
+    function setSelectionState(q, data) {
+      sessionStorage.setItem(storageKey(q), JSON.stringify(data));
+    }
+
+    function clearFeedbackContent() {
+      const fb = el("feedback");
+      fb.classList.remove("visible");
+      fb.innerHTML = "";
+    }
+
+    function render() {
+      const q = currentQ();
+      if (!q) return;
+
+      const card = el("card");
+      card.classList.add("fade-out");
+      requestAnimationFrame(() => card.classList.remove("fade-out"));
+
+      el("qKind").innerHTML = kindBadgeHtml(q.kind);
+      el("qText").textContent = q.question;
+
+      clearFeedbackContent();
+
+      const body = el("qBody");
+      body.innerHTML = "";
+      let sel = getSelectionState(q);
+      if (!sel) {
+        sel = { single: null, multi: [], tf: null, studyReveal: false };
+        setSelectionState(q, sel);
+      }
+
+      const prevAttempt = attempts[q.index];
+
+      if (q.kind === "study") {
+        const hint = document.createElement("p");
+        hint.style.color = "var(--muted)";
+        hint.style.fontSize = "0.92rem";
+        hint.textContent =
+          "اقرأ السؤال، ثم اعرض الإجابة النموذجية والشرح عند الجاهزية.";
+        body.appendChild(hint);
+        const row = document.createElement("div");
+        row.className = "nav-cluster";
+        row.style.marginTop = "0.75rem";
+        const revealBtn = document.createElement("button");
+        revealBtn.type = "button";
+        revealBtn.className = "btn btn-primary";
+        const eyeOpen =
+          '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+        const eyeOff =
+          '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>';
+        revealBtn.innerHTML = sel.studyReveal
+          ? eyeOff + "<span>إخفاء النموذج</span>"
+          : eyeOpen + "<span>إظهار الإجابة النموذجية</span>";
+        revealBtn.addEventListener("click", () => {
+          sel.studyReveal = !sel.studyReveal;
+          setSelectionState(q, sel);
+          attempts[q.index] = { checked: sel.studyReveal, correct: true };
+          render();
+        });
+        row.appendChild(revealBtn);
+        body.appendChild(row);
+
+        el("btnCheck").disabled = true;
+
+        if (sel.studyReveal || (prevAttempt && prevAttempt.checked)) {
+          showFeedback(true, q, true);
+        }
+        updateNav();
+        updateProgress();
+        return;
+      }
+
+      el("btnCheck").disabled = prevAttempt && prevAttempt.checked;
+
+      if (q.kind === "tf") {
+        const row = document.createElement("div");
+        row.className = "tf-row";
+        const tfSvgs = {
+          صح: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>',
+          خطأ: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+        };
+        ["صح", "خطأ"].forEach((label) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn";
+          b.innerHTML = (tfSvgs[label] || "") + "<span>" + label + "</span>";
+          if (sel.tf === label) b.classList.add("tf-on");
+          if (prevAttempt && prevAttempt.checked) {
+            b.disabled = true;
+            const ok = normalizeText(label) === normalizeText(q.answer);
+            if (ok) b.style.borderColor = "var(--ok)";
+            if (sel.tf === label && !ok) b.style.borderColor = "var(--danger)";
+          } else {
+            b.addEventListener("click", () => {
+              sel.tf = label;
+              setSelectionState(q, sel);
+              render();
+            });
+          }
+          row.appendChild(b);
+        });
+        body.appendChild(row);
+      } else if (q.kind === "composite") {
+        const opts = document.createElement("div");
+        opts.className = "options";
+        const expected = compositeExpectedSet(q);
+        q.options.forEach((text, i) => {
+          const lab = document.createElement("label");
+          lab.className = "opt";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = sel.multi.includes(i);
+          const span = document.createElement("span");
+          span.textContent = text;
+          lab.appendChild(cb);
+          lab.appendChild(span);
+
+          const isCorr = expected.has(i);
+
+          if (prevAttempt && prevAttempt.checked) {
+            cb.disabled = true;
+            lab.classList.add("opt-disabled");
+            if (isCorr) lab.classList.add("opt-correct");
+            if (cb.checked && !isCorr) lab.classList.add("opt-wrong");
+            if (!cb.checked && isCorr) lab.classList.add("opt-wrong");
+          } else {
+            cb.addEventListener("change", () => {
+              const set = new Set(sel.multi);
+              if (cb.checked) set.add(i);
+              else set.delete(i);
+              sel.multi = Array.from(set).sort((a, b) => a - b);
+              setSelectionState(q, sel);
+              render();
+            });
+          }
+          opts.appendChild(lab);
+        });
+        body.appendChild(opts);
+      } else {
+        const opts = document.createElement("div");
+        opts.className = "options";
+        q.options.forEach((text, i) => {
+          const lab = document.createElement("label");
+          lab.className = "opt";
+          if (sel.single === i) lab.classList.add("selected");
+          const rd = document.createElement("input");
+          rd.type = "radio";
+          rd.name = "mcq-" + q.index;
+          rd.checked = sel.single === i;
+          const span = document.createElement("span");
+          span.textContent = text;
+          lab.appendChild(rd);
+          lab.appendChild(span);
+
+          if (prevAttempt && prevAttempt.checked) {
+            rd.disabled = true;
+            lab.classList.add("opt-disabled");
+            const picked = sel.single === i;
+            const correctHere = answerMatchesSingleOption(q.answer, text);
+            if (correctHere) lab.classList.add("opt-correct");
+            else if (picked) lab.classList.add("opt-wrong");
+          } else {
+            lab.addEventListener("click", () => {
+              sel.single = i;
+              setSelectionState(q, sel);
+              render();
+            });
+          }
+          opts.appendChild(lab);
+        });
+        body.appendChild(opts);
+      }
+
+      if (prevAttempt && prevAttempt.checked && q.kind !== "study") {
+        showFeedback(prevAttempt.correct, q, false);
+      }
+
+      updateNav();
+      updateProgress();
+    }
+
+    function showFeedback(isCorrect, q, studyLike) {
+      const fb = el("feedback");
+      fb.innerHTML = "";
+
+      if (!studyLike) {
+        const tag = document.createElement("div");
+        tag.className = "result-tag " + (isCorrect ? "ok" : "bad");
+        tag.textContent = isCorrect ? "إجابة صحيحة" : "إجابة غير صحيحة";
+        fb.appendChild(tag);
+      }
+
+      const h4 = document.createElement("h4");
+      h4.textContent = "الإجابة النموذجية";
+      fb.appendChild(h4);
+      const model = document.createElement("p");
+      model.className = "model";
+      model.textContent = q.answer;
+      fb.appendChild(model);
+
+      if (q.explanation) {
+        const h4e = document.createElement("h4");
+        h4e.textContent = "الشرح";
+        fb.appendChild(h4e);
+        const exp = document.createElement("p");
+        exp.style.margin = "0";
+        exp.textContent = q.explanation;
+        fb.appendChild(exp);
+      }
+
+      fb.classList.add("visible");
+    }
+
+    function evaluateCurrent() {
+      const q = currentQ();
+      if (!q || q.kind === "study") return;
+      if (attempts[q.index] && attempts[q.index].checked) return;
+
+      const sel = getSelectionState(q) || {
+        single: null,
+        multi: [],
+        tf: null,
+      };
+
+      let correct = false;
+
+      if (q.kind === "tf") {
+        if (!sel.tf) return;
+        correct = normalizeText(sel.tf) === normalizeText(q.answer);
+      } else if (q.kind === "mcq") {
+        if (sel.single == null) return;
+        const optText = q.options[sel.single];
+        correct = answerMatchesSingleOption(q.answer, optText);
+      } else if (q.kind === "composite") {
+        const expected = compositeExpectedSet(q);
+        const chosen = new Set(sel.multi);
+        if (expected.size === 0) {
+          correct = chosen.size === 0;
+        } else {
+          if (!chosen.size) return;
+          correct = setsEqual(expected, chosen);
+        }
+      }
+
+      attempts[q.index] = { checked: true, correct };
+      render();
+    }
+
+    function updateNav() {
+      el("btnPrev").disabled = currentIndex <= 0;
+      el("btnNext").disabled = currentIndex >= questions.length - 1;
+    }
+
+    el("btnPrev").addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        render();
+      }
+    });
+    el("btnNext").addEventListener("click", () => {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        render();
+      }
+    });
+    el("btnCheck").addEventListener("click", evaluateCurrent);
+
+    el("btnSummary").addEventListener("click", () => {
+      let graded = 0;
+      let correct = 0;
+      const n = questions.length;
+      for (let i = 0; i < n; i++) {
+        const a = attempts[i];
+        if (a && a.checked && typeof a.correct === "boolean") {
+          graded++;
+          if (a.correct) correct++;
+        }
+      }
+      el("modalStats").textContent =
+        graded === 0
+          ? "لم يُصحَّح أي سؤال بعد."
+          : "نتيجة الأسئلة المصحَّحة: " + correct + " صحيحة من " + graded + ". إجمالي الأسئلة: " + n + ".";
+      el("modalBackdrop").classList.add("open");
+    });
+
+    el("modalClose").addEventListener("click", () => {
+      el("modalBackdrop").classList.remove("open");
+    });
+    el("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target === el("modalBackdrop")) el("modalBackdrop").classList.remove("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!el("screenMain").classList.contains("active")) return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        el("btnPrev").click();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        el("btnNext").click();
+      } else if (e.key === "Enter") {
+        const q = currentQ();
+        if (q && q.kind !== "study" && !(attempts[q.index] && attempts[q.index].checked)) {
+          e.preventDefault();
+          evaluateCurrent();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
